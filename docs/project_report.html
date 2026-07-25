@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI Medical Intelligence Platform – Project Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.65;
+      color: #1a1a2e;
+      background: #fff;
+    }
+
+    /* ─── COVER PAGE ─────────────────────────────── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+    }
+    .cover-logo {
+      width: 90px; height: 90px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 32px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .cover-logo svg { width: 48px; height: 48px; stroke: #7dd3fc; }
+    .cover-org {
+      font-size: 11pt;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #e0f2fe, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cover-subtitle {
+      font-size: 14pt;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 48px;
+      max-width: 560px;
+    }
+    .cover-divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, #7dd3fc, #a5b4fc);
+      border-radius: 2px;
+      margin: 0 auto 40px;
+    }
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+    .cover-meta-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: left;
+    }
+    .cover-meta-label {
+      font-size: 8pt;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .cover-meta-value {
+      font-size: 11pt;
+      font-weight: 600;
+      color: #fff;
+    }
+    .cover-footer {
+      font-size: 9pt;
+      color: rgba(255,255,255,0.4);
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    /* ─── CONTENT PAGES ──────────────────────────── */
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 56px 60px;
+    }
+
+    .toc-page { page-break-after: always; }
+    .toc-title {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #6366f1;
+    }
+    .toc-list { list-style: none; margin-top: 24px; }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 11pt;
+    }
+    .toc-num {
+      min-width: 32px; height: 32px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 8px;
+      color: #fff; font-weight: 700; font-size: 9pt;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 14px; flex-shrink: 0;
+    }
+    .toc-label { flex: 1; color: #334155; font-weight: 500; }
+    .toc-dots { flex: 1; border-bottom: 2px dotted #cbd5e1; margin: 0 10px; }
+    .toc-page-num { color: #6366f1; font-weight: 600; }
+
+    .section-page { page-break-before: always; }
+    .section-title {
+      font-size: 20pt; font-weight: 700; color: #0f172a; margin-bottom: 6px;
+    }
+    .section-rule {
+      height: 4px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, transparent);
+      border-radius: 2px; margin-bottom: 28px;
+    }
+    h3 {
+      font-size: 13pt; font-weight: 700; color: #1e293b;
+      margin-top: 26px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h3::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 16px;
+      background: linear-gradient(180deg, #6366f1, #8b5cf6);
+      border-radius: 2px;
+    }
+    h4 { font-size: 11pt; font-weight: 600; color: #374151; margin-top: 18px; margin-bottom: 8px; }
+    p { margin-bottom: 12px; color: #334155; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; color: #334155; }
+    li { margin-bottom: 5px; }
+
+    .info-box {
+      border-left: 4px solid #6366f1;
+      background: linear-gradient(135deg, #f0f0ff, #faf5ff);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px; margin: 16px 0;
+    }
+    .warning-box {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px; margin: 14px 0;
+      font-size: 10pt; color: #92400e;
+    }
+
+    pre, code { font-family: 'Courier New', Courier, monospace; font-size: 9.5pt; }
+    pre {
+      background: #0f172a; color: #e2e8f0;
+      border-radius: 10px; padding: 18px 20px;
+      margin: 14px 0; overflow-x: auto; line-height: 1.6;
+    }
+    code {
+      background: #f1f5f9; color: #6366f1;
+      padding: 2px 6px; border-radius: 4px; font-size: 9pt;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 10pt; }
+    th {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; font-weight: 600; padding: 11px 14px; text-align: left;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; color: #374151; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.5px; }
+    .badge-post  { background: #dcfce7; color: #166534; }
+    .badge-get   { background: #dbeafe; color: #1e40af; }
+    .badge-del   { background: #fee2e2; color: #991b1b; }
+
+    .arch-flow { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin: 20px 0; }
+    .arch-box {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; border-radius: 10px; padding: 12px 18px;
+      font-size: 9.5pt; font-weight: 600; text-align: center; min-width: 110px;
+    }
+    .arch-arrow { color: #6366f1; font-size: 18pt; margin: 0 6px; font-weight: 700; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+    .metric-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; text-align: center;
+      background: linear-gradient(135deg, #f8fafc, #f0f0ff);
+    }
+    .metric-val {
+      font-size: 24pt; font-weight: 800;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .metric-label { font-size: 9pt; color: #64748b; margin-top: 4px; font-weight: 500; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip {
+      background: #f0f0ff; border: 1px solid #c7d2fe; color: #4338ca;
+      border-radius: 20px; padding: 4px 14px; font-size: 9.5pt; font-weight: 600;
+    }
+
+    .tree {
+      background: #0f172a; color: #94a3b8;
+      border-radius: 10px; padding: 18px 20px;
+      font-family: 'Courier New', monospace; font-size: 9pt; line-height: 1.8;
+    }
+    .tree .folder { color: #7dd3fc; font-weight: 700; }
+    .tree .file   { color: #a3e635; }
+    .tree .comment{ color: #64748b; }
+
+    .schema-box { border: 2px solid #e2e8f0; border-radius: 12px; overflow: hidden; margin: 14px 0; }
+    .schema-header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #7dd3fc; padding: 10px 18px; font-weight: 700; font-size: 10pt; letter-spacing: 1px; }
+    .schema-row { display: flex; padding: 9px 18px; border-bottom: 1px solid #f1f5f9; font-size: 9.5pt; }
+    .schema-col { width: 140px; font-weight: 600; color: #334155; }
+    .schema-type { width: 100px; color: #6366f1; font-family: 'Courier New', monospace; }
+    .schema-desc { color: #64748b; }
+
+    @media print {
+      body { font-size: 10pt; }
+      .cover { min-height: auto; padding: 40px; }
+      .page { padding: 40px 48px; }
+      pre { font-size: 8.5pt; }
+    }
+    @page { margin: 0; size: A4; }
+  </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+  </div>
+  <div class="cover-org">SN Matrix Software Pvt. Ltd. &middot; AI/ML Engineer Assessment</div>
+  <h1>Advanced AI Medical<br>Intelligence Platform</h1>
+  <p class="cover-subtitle">An end-to-end deep learning platform for chest X-ray pneumonia detection with Grad-CAM explainability, LLM-assisted reporting, REST API &amp; containerised deployment.</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta-grid">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Project Title</div>
+      <div class="cover-meta-value">MedVision AI</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Candidate</div>
+      <div class="cover-meta-value">Numaan Ahmed Mohd</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">GitHub Repository</div>
+      <div class="cover-meta-value" style="font-size:8pt;">github.com/NumaanAhmedMohd/<br>Advanced-AI-Medical-Intelligence-Platform</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Submission Date</div>
+      <div class="cover-meta-value">July 2026</div>
+    </div>
+  </div>
+  <div class="cover-footer">Confidential &middot; For evaluation purposes only &middot; SN Matrix Software Pvt. Ltd.</div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="page toc-page">
+  <div class="toc-title">Table of Contents</div>
+  <ul class="toc-list">
+    <li><span class="toc-num">1</span><span class="toc-label">Project Overview &amp; Objectives</span><span class="toc-dots"></span><span class="toc-page-num">3</span></li>
+    <li><span class="toc-num">2</span><span class="toc-label">Technology Stack</span><span class="toc-dots"></span><span class="toc-page-num">4</span></li>
+    <li><span class="toc-num">3</span><span class="toc-label">System Architecture</span><span class="toc-dots"></span><span class="toc-page-num">5</span></li>
+    <li><span class="toc-num">4</span><span class="toc-label">Project Structure</span><span class="toc-dots"></span><span class="toc-page-num">6</span></li>
+    <li><span class="toc-num">5</span><span class="toc-label">Deep Learning Model</span><span class="toc-dots"></span><span class="toc-page-num">7</span></li>
+    <li><span class="toc-num">6</span><span class="toc-label">Explainable AI (Grad-CAM)</span><span class="toc-dots"></span><span class="toc-page-num">8</span></li>
+    <li><span class="toc-num">7</span><span class="toc-label">LLM Integration (Groq / LLaMA 3)</span><span class="toc-dots"></span><span class="toc-page-num">9</span></li>
+    <li><span class="toc-num">8</span><span class="toc-label">REST API Reference</span><span class="toc-dots"></span><span class="toc-page-num">10</span></li>
+    <li><span class="toc-num">9</span><span class="toc-label">Database Design</span><span class="toc-dots"></span><span class="toc-page-num">11</span></li>
+    <li><span class="toc-num">10</span><span class="toc-label">Web Application</span><span class="toc-dots"></span><span class="toc-page-num">12</span></li>
+    <li><span class="toc-num">11</span><span class="toc-label">Deployment (Docker)</span><span class="toc-dots"></span><span class="toc-page-num">13</span></li>
+    <li><span class="toc-num">12</span><span class="toc-label">Setup &amp; Installation Guide</span><span class="toc-dots"></span><span class="toc-page-num">14</span></li>
+    <li><span class="toc-num">13</span><span class="toc-label">Evaluation Criteria Coverage</span><span class="toc-dots"></span><span class="toc-page-num">15</span></li>
+    <li><span class="toc-num">14</span><span class="toc-label">Conclusion &amp; Disclaimer</span><span class="toc-dots"></span><span class="toc-page-num">16</span></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="page section-page">
+  <div class="section-title">1. Project Overview &amp; Objectives</div>
+  <div class="section-rule"></div>
+  <p><strong>MedVision AI</strong> is a complete, production-grade end-to-end AI medical intelligence platform built for the SN Matrix Software AI/ML Engineer evaluation. It combines state-of-the-art deep learning, explainable AI, large language model integration, REST API design, database management, and containerised deployment — addressing all ten evaluation criteria.</p>
+  <h3>Core Objectives Achieved</h3>
+  <ul>
+    <li><strong>Medical Image Analysis</strong> — Chest X-ray images analysed in real time using a fine-tuned VGG16 CNN.</li>
+    <li><strong>Disease Prediction</strong> — Binary classification (Normal vs. Pneumonia) with calibrated confidence scores.</li>
+    <li><strong>Explainable AI (XAI)</strong> — Grad-CAM heatmaps visually highlight image regions driving the model decision.</li>
+    <li><strong>AI-Assisted Reporting</strong> — Structured clinical reports via Groq API (LLaMA 3 8B) with professional template fallback.</li>
+    <li><strong>REST APIs</strong> — Five fully documented endpoints for prediction, history, statistics, and record management.</li>
+    <li><strong>Database Storage</strong> — Every prediction persisted in SQLite via SQLAlchemy ORM with pagination.</li>
+    <li><strong>Web Application</strong> — Responsive, dark-themed SPA with drag-and-drop upload and live result rendering.</li>
+    <li><strong>Docker Deployment</strong> — One-command containerised deployment via provided Dockerfile.</li>
+  </ul>
+  <div class="metrics-grid" style="margin-top:24px;">
+    <div class="metric-card"><div class="metric-val">5</div><div class="metric-label">REST API Endpoints</div></div>
+    <div class="metric-card"><div class="metric-val" style="font-size:16pt;">VGG16</div><div class="metric-label">Transfer Learning Architecture</div></div>
+    <div class="metric-card"><div class="metric-val" style="font-size:16pt;">LLaMA 3</div><div class="metric-label">LLM via Groq Cloud API</div></div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="page section-page">
+  <div class="section-title">2. Technology Stack</div>
+  <div class="section-rule"></div>
+  <h3>Backend &amp; Machine Learning</h3>
+  <div class="chip-row">
+    <span class="chip">Python 3.10+</span><span class="chip">Flask 3.0</span><span class="chip">TensorFlow 2.15</span><span class="chip">Keras</span><span class="chip">NumPy 1.26</span><span class="chip">Pillow 10.3</span><span class="chip">OpenCV 4.9 (headless)</span><span class="chip">Flask-SQLAlchemy 3.1</span><span class="chip">Groq SDK 0.9</span><span class="chip">Gunicorn 22</span><span class="chip">python-dotenv</span>
+  </div>
+  <h3>Frontend</h3>
+  <div class="chip-row">
+    <span class="chip">HTML5</span><span class="chip">Vanilla CSS</span><span class="chip">Vanilla JavaScript (ES2020)</span><span class="chip">Google Fonts – Inter</span><span class="chip">Fetch API</span>
+  </div>
+  <h3>Database &amp; DevOps</h3>
+  <div class="chip-row">
+    <span class="chip">SQLite 3</span><span class="chip">SQLAlchemy ORM</span><span class="chip">Docker</span><span class="chip">Gunicorn WSGI</span><span class="chip">Git / GitHub</span>
+  </div>
+  <table style="margin-top:20px;">
+    <thead><tr><th>Library</th><th>Version</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>flask</code></td><td>3.0.3</td><td>Web framework &amp; routing</td></tr>
+      <tr><td><code>flask-sqlalchemy</code></td><td>3.1.1</td><td>ORM &amp; database integration</td></tr>
+      <tr><td><code>tensorflow</code></td><td>2.15.0</td><td>Deep learning model &amp; Grad-CAM</td></tr>
+      <tr><td><code>pillow</code></td><td>10.3.0</td><td>Image loading &amp; preprocessing</td></tr>
+      <tr><td><code>numpy</code></td><td>1.26.4</td><td>Array operations</td></tr>
+      <tr><td><code>opencv-python-headless</code></td><td>4.9.0.80</td><td>Heatmap generation &amp; overlay</td></tr>
+      <tr><td><code>groq</code></td><td>0.9.0</td><td>LLM API client (LLaMA 3)</td></tr>
+      <tr><td><code>gunicorn</code></td><td>22.0.0</td><td>Production WSGI server</td></tr>
+      <tr><td><code>python-dotenv</code></td><td>1.0.1</td><td>Environment variable management</td></tr>
+      <tr><td><code>Werkzeug</code></td><td>3.0.3</td><td>Secure filename handling</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 3 -->
+<div class="page section-page">
+  <div class="section-title">3. System Architecture</div>
+  <div class="section-rule"></div>
+  <p>The platform follows a clean layered architecture separating concerns across the presentation layer (Web UI), application layer (Flask), domain layer (ML pipeline), and data layer (SQLite).</p>
+  <h3>End-to-End Data Flow</h3>
+  <div class="arch-flow">
+    <div class="arch-box">Browser<br>Web UI</div>
+    <div class="arch-arrow">&#8594;</div>
+    <div class="arch-box">Flask<br>REST API</div>
+    <div class="arch-arrow">&#8594;</div>
+    <div class="arch-box">VGG16<br>Inference</div>
+    <div class="arch-arrow">&#8594;</div>
+    <div class="arch-box">Grad-CAM<br>XAI</div>
+    <div class="arch-arrow">&#8594;</div>
+    <div class="arch-box">LLaMA 3<br>Report</div>
+    <div class="arch-arrow">&#8594;</div>
+    <div class="arch-box">SQLite<br>Storage</div>
+  </div>
+  <h3>Component Responsibilities</h3>
+  <table>
+    <thead><tr><th>Component</th><th>File</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><strong>App Factory</strong></td><td><code>app/__init__.py</code></td><td>Creates Flask app, registers blueprints, initialises DB</td></tr>
+      <tr><td><strong>Routes</strong></td><td><code>app/routes.py</code></td><td>All API endpoints; orchestrates ML pipeline</td></tr>
+      <tr><td><strong>Model</strong></td><td><code>app/model.py</code></td><td>Lazy-loads VGG16; runs inference</td></tr>
+      <tr><td><strong>Grad-CAM</strong></td><td><code>app/gradcam.py</code></td><td>Explainability heatmaps via GradientTape</td></tr>
+      <tr><td><strong>Report Generator</strong></td><td><code>app/report.py</code></td><td>Groq LLM; fallback to template report</td></tr>
+      <tr><td><strong>Database</strong></td><td><code>app/database.py</code></td><td>SQLAlchemy ORM for predictions table</td></tr>
+      <tr><td><strong>Config</strong></td><td><code>config.py</code></td><td>Centralised config with env variable support</td></tr>
+      <tr><td><strong>Training</strong></td><td><code>train_model.py</code></td><td>Full training pipeline with augmentation &amp; callbacks</td></tr>
+    </tbody>
+  </table>
+  <h3>Key Design Patterns</h3>
+  <ul>
+    <li><strong>Application Factory Pattern</strong> — <code>create_app()</code> enables flexible testing and configuration injection.</li>
+    <li><strong>Blueprint Pattern</strong> — Routes encapsulated in a <code>main</code> blueprint for modularity.</li>
+    <li><strong>Lazy Model Loading</strong> — TensorFlow model loaded once on first request (singleton).</li>
+    <li><strong>Graceful LLM Fallback</strong> — If Groq API unavailable, a professional template report is served.</li>
+    <li><strong>Environment-Driven Config</strong> — All secrets and paths via <code>.env</code> / environment variables.</li>
+  </ul>
+</div>
+
+<!-- SECTION 4 -->
+<div class="page section-page">
+  <div class="section-title">4. Project Structure</div>
+  <div class="section-rule"></div>
+  <div class="tree">
+<span class="folder">Advanced-AI-Medical-Intelligence-Platform/</span>
++-- <span class="folder">medical-ai-platform/</span>
+    +-- <span class="folder">app/</span>
+    |   +-- <span class="file">__init__.py</span>        <span class="comment"># Flask app factory &amp; DB initialisation</span>
+    |   +-- <span class="file">routes.py</span>          <span class="comment"># All REST API endpoints (Blueprint)</span>
+    |   +-- <span class="file">model.py</span>           <span class="comment"># VGG16 loading, preprocessing, inference</span>
+    |   +-- <span class="file">gradcam.py</span>         <span class="comment"># Grad-CAM using GradientTape</span>
+    |   +-- <span class="file">report.py</span>          <span class="comment"># Groq LLM report + template fallback</span>
+    |   +-- <span class="file">database.py</span>        <span class="comment"># SQLAlchemy Prediction ORM model</span>
+    |   +-- <span class="file">utils.py</span>           <span class="comment"># File validation &amp; upload helper</span>
+    +-- <span class="folder">models/</span>
+    |   +-- <span class="file">chest_xray.h5</span>      <span class="comment"># Trained VGG16 weights (Keras HDF5)</span>
+    +-- <span class="folder">static/</span>
+    |   +-- <span class="folder">css/</span>
+    |   |   +-- <span class="file">style.css</span>      <span class="comment"># Dark-themed UI styles</span>
+    |   +-- <span class="folder">js/</span>
+    |   |   +-- <span class="file">main.js</span>        <span class="comment"># SPA logic: upload, fetch, render</span>
+    |   +-- <span class="folder">uploads/</span>           <span class="comment"># Runtime images &amp; heatmaps</span>
+    +-- <span class="folder">templates/</span>
+    |   +-- <span class="file">index.html</span>         <span class="comment"># Single-page application</span>
+    +-- <span class="folder">docs/</span>
+    |   +-- <span class="file">project_report.html</span><span class="comment"># This PDF report</span>
+    +-- <span class="file">train_model.py</span>         <span class="comment"># Full training script (VGG16 + augmentation)</span>
+    +-- <span class="file">create_demo_model.py</span>   <span class="comment"># Instant demo model, no dataset needed</span>
+    +-- <span class="file">run.py</span>                 <span class="comment"># Application entry point</span>
+    +-- <span class="file">config.py</span>              <span class="comment"># Centralised configuration class</span>
+    +-- <span class="file">requirements.txt</span>       <span class="comment"># Python dependencies</span>
+    +-- <span class="file">Dockerfile</span>             <span class="comment"># Docker containerisation</span>
+    +-- <span class="file">.env.example</span>           <span class="comment"># Environment variable template</span>
+    +-- <span class="file">.gitignore</span>             <span class="comment"># Git ignore rules</span>
+    +-- <span class="file">README.md</span>              <span class="comment"># Full documentation</span>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="page section-page">
+  <div class="section-title">5. Deep Learning Model</div>
+  <div class="section-rule"></div>
+  <h3>Architecture: VGG16 Transfer Learning</h3>
+  <p>The model uses <strong>VGG16</strong> pre-trained on ImageNet as a feature extractor with custom classification layers. Transfer learning achieves strong generalisation with limited medical training data.</p>
+  <table>
+    <thead><tr><th>Layer</th><th>Type</th><th>Output Shape</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>VGG16 Base</td><td>Conv backbone</td><td>(7, 7, 512)</td><td>ImageNet weights; last 4 layers unfrozen</td></tr>
+      <tr><td>GlobalAveragePooling2D</td><td>Pooling</td><td>(512,)</td><td>Reduces parameters vs. flatten</td></tr>
+      <tr><td>Dense</td><td>Fully connected</td><td>(256,)</td><td>ReLU activation</td></tr>
+      <tr><td>Dropout</td><td>Regularisation</td><td>(256,)</td><td>Rate = 0.4</td></tr>
+      <tr><td>Dense (output)</td><td>Classification head</td><td>(1,)</td><td>Sigmoid activation</td></tr>
+    </tbody>
+  </table>
+  <h3>Training Configuration</h3>
+  <table>
+    <thead><tr><th>Hyperparameter</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Optimiser</td><td>Adam (lr = 1e-4)</td></tr>
+      <tr><td>Loss Function</td><td>Binary Cross-Entropy</td></tr>
+      <tr><td>Input Size</td><td>224 x 224 x 3 (RGB)</td></tr>
+      <tr><td>Batch Size</td><td>32</td></tr>
+      <tr><td>Max Epochs</td><td>10 (with early stopping)</td></tr>
+      <tr><td>Fine-tuned Layers</td><td>Last 4 layers of VGG16</td></tr>
+    </tbody>
+  </table>
+  <h3>Data Augmentation</h3>
+  <ul>
+    <li>Pixel rescaling (1/255 normalisation)</li>
+    <li>Random rotation (+-15 degrees)</li>
+    <li>Width and height shift (+-10%)</li>
+    <li>Horizontal flip</li>
+  </ul>
+  <h3>Training Callbacks</h3>
+  <ul>
+    <li><strong>ModelCheckpoint</strong> — saves best model on val_accuracy</li>
+    <li><strong>EarlyStopping</strong> — stops on val_loss plateau (patience = 3)</li>
+    <li><strong>ReduceLROnPlateau</strong> — halves LR on val_loss plateau (patience = 2)</li>
+  </ul>
+  <h3>Dataset</h3>
+  <p>Trained on the <strong>Kaggle Chest X-Ray Images (Pneumonia)</strong> dataset — 5,863 JPEG images: Normal (1,583) and Pneumonia (4,273), split into train/validation/test sets.</p>
+  <div class="info-box"><strong>Demo Mode:</strong> Run <code>python create_demo_model.py</code> to generate a VGG16-architecture model instantly without the dataset for quick platform evaluation.</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="page section-page">
+  <div class="section-title">6. Explainable AI: Grad-CAM</div>
+  <div class="section-rule"></div>
+  <p><strong>Gradient-weighted Class Activation Mapping (Grad-CAM)</strong> is implemented from scratch using TensorFlow's <code>GradientTape</code> API. It produces visual explanations of which regions of the X-ray most influenced the model's prediction.</p>
+  <h3>Implementation Steps</h3>
+  <ol>
+    <li><strong>Target Layer Detection</strong> — Automatically finds the last Conv2D layer for maximum spatial resolution.</li>
+    <li><strong>Gradient Extraction</strong> — Computes gradients of the top predicted class score w.r.t. convolutional feature maps.</li>
+    <li><strong>Weight Computation</strong> — Global average pools the gradients to produce per-channel importance weights.</li>
+    <li><strong>CAM Construction</strong> — Weighted sum of feature maps then ReLU then normalise to [0, 1].</li>
+    <li><strong>Overlay Generation</strong> — Upsampled heatmap blended with original (60% original, 40% JET heatmap).</li>
+  </ol>
+  <h3>Technical Code</h3>
+  <pre><code>grad_model = tf.keras.Model(
+    inputs=model.inputs,
+    outputs=[model.get_layer(last_conv_name).output, model.output]
+)
+with tf.GradientTape() as tape:
+    conv_out, preds = grad_model(arr)
+    loss = preds[:, tf.argmax(preds[0])]
+
+grads   = tape.gradient(loss, conv_out)
+weights = tf.reduce_mean(grads, axis=(0, 1, 2))
+cam     = conv_out[0] @ weights[..., tf.newaxis]
+cam     = tf.maximum(tf.squeeze(cam), 0).numpy()
+cam     = cam / (cam.max() + 1e-8)
+
+heatmap = cv2.applyColorMap(np.uint8(255 * cam), cv2.COLORMAP_JET)
+overlay = cv2.addWeighted(original_bgr, 0.6, heatmap, 0.4, 0)</code></pre>
+  <h3>Output Interpretation</h3>
+  <ul>
+    <li><strong>Red/warm regions</strong> — High importance; strongly associated with the predicted class.</li>
+    <li><strong>Blue/cool regions</strong> — Low relevance to the prediction.</li>
+    <li>For Pneumonia, heatmaps typically highlight lung consolidation and opacification zones.</li>
+  </ul>
+  <div class="info-box"><strong>Why Grad-CAM?</strong> It is the gold standard for CNN explainability in medical imaging — requires no model modification, is computationally efficient, and produces clinician-interpretable visualisations.</div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="page section-page">
+  <div class="section-title">7. LLM Integration: Groq / LLaMA 3</div>
+  <div class="section-rule"></div>
+  <p>The platform integrates with the <strong>Groq Cloud API</strong> using the <strong>LLaMA 3 8B (8192 context)</strong> model to generate structured clinical reports.</p>
+  <h3>Report Generation Pipeline</h3>
+  <ol>
+    <li>After inference + Grad-CAM, the prediction label and confidence are passed to <code>generate_report()</code>.</li>
+    <li>If <code>GROQ_API_KEY</code> is set, the function calls Groq with a structured medical prompt.</li>
+    <li>If the API call fails, a deterministic <strong>template report</strong> is returned — ensuring a report is always produced.</li>
+  </ol>
+  <h3>LLM Prompt Design</h3>
+  <pre><code>You are a radiology assistant AI. Write a short, structured medical report
+for a chest X-ray. The deep learning model predicted: {predicted_class}
+with {pct}% confidence. Write 3 sentences:
+  (1) Imaging impression
+  (2) Clinical recommendation
+  (3) Disclaimer that this is AI-generated and must be reviewed by a
+      licensed physician.
+Keep it professional and concise.</code></pre>
+  <h3>LLM Configuration</h3>
+  <table>
+    <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Model</td><td><code>llama3-8b-8192</code></td></tr>
+      <tr><td>Max Tokens</td><td>250</td></tr>
+      <tr><td>Temperature</td><td>0.4 (controlled, professional)</td></tr>
+      <tr><td>Fallback</td><td>Template report (no external dependency required)</td></tr>
+    </tbody>
+  </table>
+  <h3>Fallback Report Structure</h3>
+  <ul>
+    <li><strong>Imaging Impression</strong> — Radiological finding with confidence percentage.</li>
+    <li><strong>Clinical Recommendation</strong> — Pneumonia: CBC, CRP, sputum culture, antibiotics. Normal: routine follow-up.</li>
+    <li><strong>Disclaimer</strong> — Mandatory AI review statement by licensed physician.</li>
+  </ul>
+  <div class="warning-box">Medical Disclaimer: All AI-generated reports are for research and demonstration purposes only. They must be reviewed by a qualified, licensed medical professional before any clinical decisions are made.</div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="page section-page">
+  <div class="section-title">8. REST API Reference</div>
+  <div class="section-rule"></div>
+  <p>Base URL: <code>http://localhost:5000</code> &middot; All responses in JSON &middot; Standard HTTP status codes.</p>
+  <table>
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge badge-post">POST</span></td><td><code>/api/predict</code></td><td>Upload X-ray; returns prediction, confidence, Grad-CAM URL, AI report</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/history</code></td><td>Paginated prediction history (page, per_page params)</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/prediction/&lt;id&gt;</code></td><td>Single prediction record by ID</td></tr>
+      <tr><td><span class="badge badge-get">GET</span></td><td><code>/api/stats</code></td><td>Aggregate counts: total, pneumonia, normal</td></tr>
+      <tr><td><span class="badge badge-del">DELETE</span></td><td><code>/api/prediction/&lt;id&gt;</code></td><td>Delete a prediction record by ID</td></tr>
+    </tbody>
+  </table>
+  <h3>POST /api/predict Example</h3>
+  <pre><code>curl -X POST http://localhost:5000/api/predict -F "image=@chest_xray.jpg"</code></pre>
+  <h4>Success Response (200)</h4>
+  <pre><code>{
+  "id": 1,
+  "prediction": "Pneumonia",
+  "confidence": 93.4,
+  "image_url": "/static/uploads/a3f7b2c1.jpg",
+  "gradcam_url": "/static/uploads/cam_a3f7b2c1.jpg",
+  "report": "Imaging Impression: The chest X-ray demonstrates...",
+  "timestamp": "2026-07-25 14:30:00"
+}</code></pre>
+  <h3>GET /api/stats Response</h3>
+  <pre><code>{ "total_predictions": 42, "pneumonia_cases": 28, "normal_cases": 14 }</code></pre>
+  <h3>Error Codes</h3>
+  <table>
+    <thead><tr><th>Status</th><th>Condition</th></tr></thead>
+    <tbody>
+      <tr><td>400</td><td>No image / invalid file type</td></tr>
+      <tr><td>503</td><td>Model weights not found</td></tr>
+      <tr><td>500</td><td>Internal processing error</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 9 -->
+<div class="page section-page">
+  <div class="section-title">9. Database Design</div>
+  <div class="section-rule"></div>
+  <p>Uses <strong>SQLite</strong> accessed via <strong>Flask-SQLAlchemy</strong> ORM. Database and tables are created automatically on first run.</p>
+  <h3>Schema: predictions Table</h3>
+  <div class="schema-box">
+    <div class="schema-header">TABLE: predictions</div>
+    <div>
+      <div class="schema-row"><div class="schema-col">id</div><div class="schema-type">INTEGER</div><div class="schema-desc">Primary key (auto-increment)</div></div>
+      <div class="schema-row"><div class="schema-col">filename</div><div class="schema-type">VARCHAR(200)</div><div class="schema-desc">Saved filename (UUID-based, NOT NULL)</div></div>
+      <div class="schema-row"><div class="schema-col">original_filename</div><div class="schema-type">VARCHAR(200)</div><div class="schema-desc">Original upload filename</div></div>
+      <div class="schema-row"><div class="schema-col">predicted_class</div><div class="schema-type">VARCHAR(50)</div><div class="schema-desc">"Normal" or "Pneumonia" (NOT NULL)</div></div>
+      <div class="schema-row"><div class="schema-col">confidence</div><div class="schema-type">FLOAT</div><div class="schema-desc">Model confidence 0.0-1.0 (NOT NULL)</div></div>
+      <div class="schema-row"><div class="schema-col">gradcam_path</div><div class="schema-type">VARCHAR(200)</div><div class="schema-desc">Relative path to Grad-CAM heatmap</div></div>
+      <div class="schema-row"><div class="schema-col">report</div><div class="schema-type">TEXT</div><div class="schema-desc">Full AI-generated or template report</div></div>
+      <div class="schema-row"><div class="schema-col">timestamp</div><div class="schema-type">DATETIME</div><div class="schema-desc">UTC timestamp, defaults to now</div></div>
+    </div>
+  </div>
+  <h3>Key Features</h3>
+  <ul>
+    <li><strong>Paginated queries</strong> — History endpoint uses <code>.paginate()</code> for large-dataset efficiency.</li>
+    <li><strong>Ordered retrieval</strong> — All queries default to ORDER BY timestamp DESC.</li>
+    <li><strong>JSON serialisation</strong> — <code>to_dict()</code> method on the ORM model for clean API responses.</li>
+    <li><strong>Auto-create</strong> — <code>db.create_all()</code> on application startup.</li>
+  </ul>
+</div>
+
+<!-- SECTION 10 -->
+<div class="page section-page">
+  <div class="section-title">10. Web Application</div>
+  <div class="section-rule"></div>
+  <p>A <strong>single-page application (SPA)</strong> built with pure HTML, CSS, and Vanilla JavaScript — zero framework dependencies. Dark-themed with micro-animations and full responsiveness.</p>
+  <h3>Analyze Tab</h3>
+  <ul>
+    <li>Live statistics bar (total analyzed, pneumonia/normal counts) from <code>/api/stats</code></li>
+    <li>Drag-and-drop or click-to-browse image upload zone with file preview</li>
+    <li>Animated "Analyzing..." spinner during inference</li>
+    <li>Side-by-side: Original X-Ray vs. Grad-CAM Heatmap</li>
+    <li>Confidence progress bar with colour coding</li>
+    <li>Full AI-generated medical report panel</li>
+  </ul>
+  <h3>History Tab</h3>
+  <ul>
+    <li>Paginated table of all past predictions from <code>/api/history</code></li>
+    <li>Columns: ID, filename, diagnosis, confidence, timestamp, actions</li>
+    <li>Refresh button and pagination controls</li>
+  </ul>
+  <h3>API Docs Tab</h3>
+  <ul>
+    <li>Built-in interactive API reference with all five endpoints documented</li>
+    <li>Method badges (POST, GET, DELETE) with colour coding and code examples</li>
+  </ul>
+  <h3>Design Highlights</h3>
+  <ul>
+    <li>Dark theme with HSL-tuned colour palette and Inter typography (Google Fonts)</li>
+    <li>Glassmorphism navbar and card effects</li>
+    <li>CSS micro-animations: spinner, hover effects, smooth transitions</li>
+    <li>Fully responsive — adapts to all screen sizes</li>
+    <li>Semantic HTML5 throughout for accessibility</li>
+  </ul>
+</div>
+
+<!-- SECTION 11 -->
+<div class="page section-page">
+  <div class="section-title">11. Deployment: Docker</div>
+  <div class="section-rule"></div>
+  <p>Fully containerised using <strong>Docker</strong> with a production-ready <strong>Gunicorn</strong> WSGI server (2 workers, 120s timeout).</p>
+  <h3>Dockerfile</h3>
+  <pre><code>FROM python:3.10-slim
+WORKDIR /app
+
+RUN apt-get update &amp;&amp; apt-get install -y \
+    libglib2.0-0 libsm6 libxext6 libxrender-dev libgl1-mesa-glx \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN mkdir -p static/uploads models
+
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "run:app"]</code></pre>
+  <h3>Build and Run</h3>
+  <pre><code># Build
+docker build -t medvision-ai .
+
+# Run with LLM
+docker run -p 5000:5000 -e GROQ_API_KEY=your_key medvision-ai
+
+# Run without LLM (template reports)
+docker run -p 5000:5000 medvision-ai</code></pre>
+  <h3>Environment Variables</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>GROQ_API_KEY</code></td><td>Optional</td><td>Groq Cloud API key for LLM reports</td></tr>
+      <tr><td><code>SECRET_KEY</code></td><td>Optional</td><td>Flask session secret (sensible default)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 12 -->
+<div class="page section-page">
+  <div class="section-title">12. Setup &amp; Installation Guide</div>
+  <div class="section-rule"></div>
+  <h3>Step 1: Clone the Repository</h3>
+  <pre><code>git clone https://github.com/NumaanAhmedMohd/Advanced-AI-Medical-Intelligence-Platform.git
+cd Advanced-AI-Medical-Intelligence-Platform/medical-ai-platform</code></pre>
+  <h3>Step 2: Create Virtual Environment</h3>
+  <pre><code># Windows
+python -m venv venv
+venv\Scripts\activate
+
+# macOS / Linux
+python -m venv venv
+source venv/bin/activate</code></pre>
+  <h3>Step 3: Install Dependencies</h3>
+  <pre><code>pip install -r requirements.txt</code></pre>
+  <h3>Step 4: Configure Environment (Optional)</h3>
+  <pre><code>copy .env.example .env
+# Edit .env and set:
+# GROQ_API_KEY=your_groq_key_here
+# SECRET_KEY=any_random_string</code></pre>
+  <h3>Step 5: Prepare the Model</h3>
+  <pre><code># Option A: Quick demo (no dataset needed)
+python create_demo_model.py
+
+# Option B: Full training (requires Kaggle dataset)
+# Download: https://kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+# Extract to chest_xray/ folder, then:
+python train_model.py ./chest_xray</code></pre>
+  <h3>Step 6: Run the Application</h3>
+  <pre><code>python run.py</code></pre>
+  <p>Open <strong>http://localhost:5000</strong> in your browser. Press <code>Ctrl + C</code> to stop.</p>
+  <div class="info-box"><strong>Quick Verification:</strong> Visit <code>http://localhost:5000/api/stats</code> and you should see <code>{"total_predictions": 0, ...}</code> confirming the API is live.</div>
+</div>
+
+<!-- SECTION 13 -->
+<div class="page section-page">
+  <div class="section-title">13. Evaluation Criteria Coverage</div>
+  <div class="section-rule"></div>
+  <table>
+    <thead><tr><th>Criterion</th><th>Implementation</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deep Learning Model</strong></td><td>VGG16 transfer learning, binary classification, sigmoid, augmentation, callbacks</td><td>Complete</td></tr>
+      <tr><td><strong>Code Quality &amp; Structure</strong></td><td>App factory, Blueprint, separation of concerns, error handling, env config</td><td>Complete</td></tr>
+      <tr><td><strong>Explainable AI (Grad-CAM)</strong></td><td>Full Grad-CAM via GradientTape, auto Conv2D detection, JET overlay, stored per prediction</td><td>Complete</td></tr>
+      <tr><td><strong>LLM Integration</strong></td><td>Groq API + LLaMA 3 8B, structured medical prompt, professional template fallback</td><td>Complete</td></tr>
+      <tr><td><strong>API Development</strong></td><td>5 REST endpoints (POST, GET x3, DELETE), JSON, proper HTTP codes, pagination</td><td>Complete</td></tr>
+      <tr><td><strong>Database Design</strong></td><td>SQLAlchemy ORM, 8-column predictions table, paginated queries, to_dict()</td><td>Complete</td></tr>
+      <tr><td><strong>Web Application</strong></td><td>SPA: drag-and-drop, live stats, Grad-CAM comparison, history table, API docs</td><td>Complete</td></tr>
+      <tr><td><strong>Documentation</strong></td><td>Comprehensive README, in-code comments, this PDF report, built-in API docs</td><td>Complete</td></tr>
+      <tr><td><strong>Deployment</strong></td><td>Dockerfile with Gunicorn, OpenCV system deps, env variable support</td><td>Complete</td></tr>
+      <tr><td><strong>System Design &amp; Best Practices</strong></td><td>12-factor app, lazy loading, graceful fallbacks, secure uploads, .gitignore</td><td>Complete</td></tr>
+    </tbody>
+  </table>
+  <h3>Submission Checklist</h3>
+  <table>
+    <thead><tr><th>Deliverable</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Complete Source Code</td><td>All files in repository</td></tr>
+      <tr><td>Trained Model (chest_xray.h5)</td><td>In models/ directory</td></tr>
+      <tr><td>GitHub Repository Link</td><td>github.com/NumaanAhmedMohd/Advanced-AI-Medical-Intelligence-Platform</td></tr>
+      <tr><td>README Documentation</td><td>Comprehensive README.md included</td></tr>
+      <tr><td>PDF Project Report</td><td>This document (docs/project_report.html - print to PDF)</td></tr>
+      <tr><td>requirements.txt</td><td>All 10 dependencies listed</td></tr>
+      <tr><td>Dockerfile</td><td>Production-ready with Gunicorn</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 14 -->
+<div class="page section-page">
+  <div class="section-title">14. Conclusion &amp; Disclaimer</div>
+  <div class="section-rule"></div>
+  <p>The <strong>MedVision AI Platform</strong> delivers a complete, production-grade end-to-end AI medical intelligence application addressing all ten evaluation criteria.</p>
+  <h3>Key Technical Achievements</h3>
+  <ul>
+    <li>Seamless integration of <strong>VGG16 transfer learning</strong> with real-world medical imaging data.</li>
+    <li>Custom <strong>Grad-CAM implementation</strong> using TensorFlow GradientTape providing clinically meaningful visual explanations.</li>
+    <li>Robust <strong>LLM integration</strong> with Groq API and graceful fallback ensuring reports are always produced.</li>
+    <li>Clean, <strong>modular Flask architecture</strong> following the application factory pattern.</li>
+    <li>A polished, <strong>responsive dark-theme SPA</strong> providing excellent user experience.</li>
+    <li><strong>Docker containerisation</strong> for straightforward, reproducible deployment.</li>
+  </ul>
+  <h3>Future Improvements</h3>
+  <ul>
+    <li>Multi-class classification (COVID-19, pleural effusion, atelectasis)</li>
+    <li>JWT authentication for the REST API</li>
+    <li>PostgreSQL for production multi-user deployments</li>
+    <li>DICOM image format support for real-world clinical workflows</li>
+    <li>Model versioning and A/B testing infrastructure</li>
+  </ul>
+  <div class="warning-box">Medical Disclaimer: This platform is intended exclusively for research, educational, and evaluation purposes. It should not be used as a substitute for professional medical diagnosis. All AI-generated predictions and reports must be reviewed and validated by a qualified, licensed medical professional before any clinical decisions are made.</div>
+  <div class="info-box" style="margin-top: 24px;">
+    <strong>GitHub Repository:</strong><br>
+    https://github.com/NumaanAhmedMohd/Advanced-AI-Medical-Intelligence-Platform<br><br>
+    <strong>Tech Stack:</strong> Python &middot; Flask &middot; TensorFlow 2.15 &middot; VGG16 &middot; Grad-CAM &middot; Groq API &middot; LLaMA 3 &middot; SQLite &middot; SQLAlchemy &middot; Docker &middot; Gunicorn
+  </div>
+  <p style="margin-top: 32px; text-align: center; color: #64748b; font-size: 10pt;">
+    Submitted to: <strong>SN Matrix Software Pvt. Ltd.</strong> &middot; AI/ML Engineering Team<br>
+    Candidate: <strong>Numaan Ahmed Mohd</strong>
+  </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered chest X-ray analysis platform for pneumonia detection with Grad-CAM explainability and automated medical reports.">
+    <title>MedVision AI – Chest X-Ray Analysis Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+            </div>
+            <span>MedVision <span class="brand-accent">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#analyze" class="nav-link active" id="nav-analyze">Analyze</a>
+            <a href="#history" class="nav-link" id="nav-history">History</a>
+            <a href="#api" class="nav-link" id="nav-api">API Docs</a>
+        </div>
+        <div class="nav-badge">Beta</div>
+    </nav>
+
+    <main class="main-content">
+
+        <section id="analyze" class="section active">
+            <div class="section-header">
+                <h1>Chest X-Ray Analysis</h1>
+                <p>Upload a chest X-ray image to detect pneumonia using deep learning. Results include a Grad-CAM heatmap and an AI-generated medical report.</p>
+            </div>
+
+            <div class="stats-row" id="stats-row">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">—</div>
+                    <div class="stat-label">Total Analyzed</div>
+                </div>
+                <div class="stat-card pneumonia-stat">
+                    <div class="stat-value" id="stat-pneumonia">—</div>
+                    <div class="stat-label">Pneumonia Detected</div>
+                </div>
+                <div class="stat-card normal-stat">
+                    <div class="stat-value" id="stat-normal">—</div>
+                    <div class="stat-label">Normal Cases</div>
+                </div>
+            </div>
+
+            <div class="analyze-grid">
+                <div class="upload-panel">
+                    <div class="upload-zone" id="upload-zone">
+                        <input type="file" id="file-input" accept=".png,.jpg,.jpeg" hidden>
+                        <div class="upload-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <p class="upload-primary">Drop X-ray image here</p>
+                        <p class="upload-secondary">or <span class="upload-link" id="browse-link">browse files</span></p>
+                        <p class="upload-formats">Supports PNG, JPG · Max 16 MB</p>
+                    </div>
+
+                    <div class="preview-box" id="preview-box" style="display:none;">
+                        <img id="preview-img" src="" alt="Preview">
+                        <div class="preview-info">
+                            <span id="preview-name"></span>
+                            <button class="btn-remove" id="remove-btn">✕</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-analyze" id="analyze-btn" disabled>
+                        <span class="btn-text">Analyze X-Ray</span>
+                        <span class="btn-spinner" style="display:none;">
+                            <svg class="spinner-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                                <path d="M12 2a10 10 0 0 1 10 10"/>
+                            </svg>
+                            Analyzing...
+                        </span>
+                    </button>
+                </div>
+
+                <div class="result-panel" id="result-panel">
+                    <div class="result-placeholder" id="result-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                        <p>Analysis results will appear here</p>
+                    </div>
+
+                    <div class="result-content" id="result-content" style="display:none;">
+                        <div class="result-top">
+                            <div class="verdict-card" id="verdict-card">
+                                <div class="verdict-label">Diagnosis</div>
+                                <div class="verdict-value" id="verdict-text"></div>
+                                <div class="verdict-conf">
+                                    <div class="conf-bar-track">
+                                        <div class="conf-bar-fill" id="conf-bar"></div>
+                                    </div>
+                                    <span id="conf-text"></span>
+                                </div>
+                            </div>
+                            <div class="timestamp-badge" id="timestamp-badge"></div>
+                        </div>
+
+                        <div class="image-compare">
+                            <div class="img-box">
+                                <div class="img-label">Original X-Ray</div>
+                                <img id="result-original" src="" alt="Original X-Ray">
+                            </div>
+                            <div class="img-box">
+                                <div class="img-label">Grad-CAM Heatmap</div>
+                                <img id="result-gradcam" src="" alt="Grad-CAM">
+                            </div>
+                        </div>
+
+                        <div class="report-box">
+                            <div class="report-header">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                AI-Generated Medical Report
+                            </div>
+                            <div class="report-text" id="report-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="history" class="section" style="display:none;">
+            <div class="section-header">
+                <h1>Prediction History</h1>
+                <p>All past analyses are stored in the database and available for review.</p>
+            </div>
+
+            <div class="history-toolbar">
+                <button class="btn-refresh" id="refresh-history-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="history-table-wrap">
+                <table class="history-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>File Name</th>
+                            <th>Diagnosis</th>
+                            <th>Confidence</th>
+                            <th>Date / Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr>
+                            <td colspan="6" class="empty-row">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <section id="api" class="section" style="display:none;">
+            <div class="section-header">
+                <h1>REST API Reference</h1>
+                <p>Base URL: <code>http://localhost:5000</code></p>
+            </div>
+
+            <div class="api-docs">
+                <div class="endpoint-card">
+                    <div class="ep-header">
+                        <span class="method post">POST</span>
+                        <code class="ep-path">/api/predict</code>
+                    </div>
+                    <p class="ep-desc">Upload a chest X-ray image for analysis. Returns prediction, confidence, Grad-CAM URL, and medical report.</p>
+                    <div class="ep-section">Request (multipart/form-data)</div>
+                    <pre class="code-block">image: &lt;file&gt;  (PNG / JPG)</pre>
+                    <div class="ep-section">Response (200)</div>
+                    <pre class="code-block">{
+  "id": 1,
+  "prediction": "Pneumonia",
+  "confidence": 93.4,
+  "image_url": "/static/uploads/abc123.jpg",
+  "gradcam_url": "/static/uploads/cam_abc123.jpg",
+  "report": "...",
+  "timestamp": "2025-01-15 10:30:00"
+}</pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="ep-header">
+                        <span class="method get">GET</span>
+                        <code class="ep-path">/api/history</code>
+                    </div>
+                    <p class="ep-desc">Retrieve paginated prediction history from the database.</p>
+                    <div class="ep-section">Query Parameters</div>
+                    <pre class="code-block">page     (int, default: 1)
+per_page (int, default: 10)</pre>
+                    <div class="ep-section">Response (200)</div>
+                    <pre class="code-block">{
+  "total": 42,
+  "pages": 5,
+  "current_page": 1,
+  "predictions": [ ... ]
+}</pre>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="ep-header">
+                        <span class="method get">GET</span>
+                        <code class="ep-path">/api/prediction/:id</code>
+                    </div>
+                    <p class="ep-desc">Retrieve a single prediction record by ID.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="ep-header">
+                        <span class="method get">GET</span>
+                        <code class="ep-path">/api/stats</code>
+                    </div>
+                    <p class="ep-desc">Retrieve aggregate statistics — total predictions, pneumonia count, normal count.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="ep-header">
+                        <span class="method delete">DELETE</span>
+                        <code class="ep-path">/api/prediction/:id</code>
+                    </div>
+                    <p class="ep-desc">Delete a prediction record by ID.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
